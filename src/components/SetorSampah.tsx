@@ -17,44 +17,32 @@ const WASTE_TYPES = [
 export default function SetorSampah() {
   const { addDeposit, navigate, user } = { ...useApp() };
 
-  // Form Wizard state
   const [step, setStep] = useState(1);
   const [photoSelected, setPhotoSelected] = useState(false);
   const [selectedType, setSelectedType] = useState(WASTE_TYPES[0]);
   const [weight, setWeight] = useState(1.5);
   const [method, setMethod] = useState<'pickup' | 'dropoff'>('pickup');
-  
-  // Schedule state
   const [selectedDay, setSelectedDay] = useState('Selasa');
   const [selectedTime, setSelectedTime] = useState('10:00 - 12:00');
   const [submitting, setSubmitting] = useState(false);
 
-  const calculatePoints = () => {
-    return Math.floor(weight * selectedType.pts);
-  };
+  const calculatePoints = () => Math.floor(weight * selectedType.pts);
 
   const handleNext = () => {
     if (step === 1 && !photoSelected) {
-      // Auto selecting camera to let the user proceed cleanly if they haven't uploaded
       setPhotoSelected(true);
       return;
     }
-    if (step < 4) {
-      setStep(prev => prev + 1);
-    }
+    if (step < 4) setStep(prev => prev + 1);
   };
 
   const handleBack = () => {
-    if (step > 1) {
-      setStep(prev => prev - 1);
-    } else {
-      navigate('home');
-    }
+    if (step > 1) setStep(prev => prev - 1);
+    else navigate('home');
   };
 
   const handleConfirm = () => {
     setSubmitting(true);
-    // Simulate API Submission
     setTimeout(() => {
       setSubmitting(false);
       addDeposit({
@@ -69,7 +57,7 @@ export default function SetorSampah() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-surface text-brand-on-surface max-w-md mx-auto w-full pb-32">
+    <div className="min-h-screen bg-brand-surface text-brand-on-surface max-w-md mx-auto w-full pb-24">
       {/* App Bar */}
       <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md px-5 h-16 flex justify-between items-center border-b border-brand-outline-variant/20 shadow-sm">
         <button
@@ -88,15 +76,13 @@ export default function SetorSampah() {
       </header>
 
       <main className="px-5 pt-4">
-        {/* Horizontal Wizard Flow Bar */}
+        {/* Wizard Steps Bar */}
         <div className="flex items-center justify-between mb-8 relative px-4">
           <div className="absolute top-1/2 left-0 w-full h-[3px] bg-brand-surface-container -translate-y-1/2 -z-10 rounded-full" />
           <div
             className="absolute top-1/2 left-0 h-[3px] bg-brand-primary -translate-y-1/2 -z-10 rounded-full transition-all duration-500"
             style={{ width: `${((step - 1) / 3) * 100}%` }}
           />
-
-          {/* Steps item list */}
           {[
             { tag: 1, text: 'Foto' },
             { tag: 2, text: 'Detail' },
@@ -108,11 +94,7 @@ export default function SetorSampah() {
             return (
               <div key={idx} className="flex flex-col items-center gap-1 z-10 select-none">
                 <button
-                  onClick={() => {
-                    if (photoSelected || item.tag === 1) {
-                      setStep(item.tag);
-                    }
-                  }}
+                  onClick={() => { if (photoSelected || item.tag === 1) setStep(item.tag); }}
                   className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 ${
                     isCurrent
                       ? 'bg-brand-primary text-white shadow-md'
@@ -131,7 +113,7 @@ export default function SetorSampah() {
           })}
         </div>
 
-        {/* Wizard Sheets Form render */}
+        {/* Wizard Content */}
         <section className="min-h-[340px]">
           {step === 1 && (
             <div className="space-y-6 animate-fade-in">
@@ -141,8 +123,6 @@ export default function SetorSampah() {
                   Pastikan sampah terlihat jelas untuk mempermudah verifikasi jenis sampah.
                 </p>
               </div>
-
-              {/* Dashed photo preview box */}
               <div
                 onClick={() => setPhotoSelected(true)}
                 className="w-full aspect-square rounded-2xl border-2 border-dashed border-brand-outline-variant bg-brand-surface-container-lowest flex flex-col items-center justify-center gap-4 overflow-hidden relative group cursor-pointer shadow-inner"
@@ -157,14 +137,11 @@ export default function SetorSampah() {
                 ) : (
                   <div className="flex flex-col items-center p-6 text-center select-none">
                     <Camera className="w-12 h-12 text-brand-outline-variant mb-2 group-hover:scale-110 transition-transform" />
-                    <p className="text-xs font-semibold text-brand-on-surface-variant">
-                      Belum ada foto terpilih
-                    </p>
+                    <p className="text-xs font-semibold text-brand-on-surface-variant">Belum ada foto terpilih</p>
                     <p className="text-[10px] text-brand-outline-variant mt-1 font-medium">Klik untuk memilih simulasi gambar</p>
                   </div>
                 )}
               </div>
-
               <div className="grid grid-cols-2 gap-4">
                 <button
                   type="button"
@@ -190,12 +167,8 @@ export default function SetorSampah() {
                 <h2 className="text-xl font-bold mb-1">Detail Sampah</h2>
                 <p className="text-xs text-brand-on-surface-variant">Pilih opsi kategori dan masukkan estimasi berat muatan sampah.</p>
               </div>
-
-              {/* Pilih Jenis Sampah */}
               <div>
-                <label className="text-xs font-bold text-brand-on-surface-variant block mb-3">
-                  Pilih Kategori Sampah
-                </label>
+                <label className="text-xs font-bold text-brand-on-surface-variant block mb-3">Pilih Kategori Sampah</label>
                 <div className="grid grid-cols-2 gap-3">
                   {WASTE_TYPES.map(type => {
                     const isSelected = selectedType.id === type.id;
@@ -217,8 +190,6 @@ export default function SetorSampah() {
                   })}
                 </div>
               </div>
-
-              {/* Slider Estimasi */}
               <div className="bg-white border border-brand-outline-variant/30 p-5 rounded-2xl shadow-sm">
                 <div className="flex justify-between items-center mb-3 select-none">
                   <label className="text-xs font-bold text-brand-on-surface-variant">Estimasi Berat</label>
@@ -238,8 +209,6 @@ export default function SetorSampah() {
                   <span>50 kg</span>
                 </div>
               </div>
-
-              {/* EcoPoints Potentials Preview alert */}
               <div className="bg-brand-secondary-container/30 border border-brand-secondary-container/40 rounded-2xl p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary">
@@ -263,8 +232,6 @@ export default function SetorSampah() {
                 <h2 className="text-xl font-bold mb-1">Metode Setor</h2>
                 <p className="text-xs text-brand-on-surface-variant">Pilih penjemputan oleh kurir atau setor mandiri ke drop point.</p>
               </div>
-
-              {/* Pickup vs Dropoff toggle navigation bar */}
               <div className="flex bg-brand-surface-container-low p-1.5 rounded-full select-none">
                 <button
                   type="button"
@@ -288,7 +255,6 @@ export default function SetorSampah() {
 
               {method === 'pickup' ? (
                 <div className="space-y-4">
-                  {/* Day Picker */}
                   <div>
                     <label className="text-xs font-bold text-brand-on-surface-variant block mb-2 ml-1">Pilih Hari Penjemputan</label>
                     <div className="flex gap-3">
@@ -308,8 +274,6 @@ export default function SetorSampah() {
                       ))}
                     </div>
                   </div>
-
-                  {/* Timepicker */}
                   <div>
                     <label className="text-xs font-bold text-brand-on-surface-variant block mb-2 ml-1">Pilih Jam</label>
                     <div className="grid grid-cols-2 gap-3">
@@ -329,23 +293,17 @@ export default function SetorSampah() {
                       ))}
                     </div>
                   </div>
-
-                  {/* Address Summary */}
                   <div className="p-4 bg-white rounded-2xl border border-brand-outline-variant/30 shadow-sm flex gap-3">
                     <MapPin className="w-5 h-5 text-brand-primary flex-shrink-0 mt-1" />
                     <div>
                       <span className="text-xs font-bold block mb-1">Alamat Penjemputan Anda</span>
-                      <p className="text-2xs text-brand-on-surface-variant leading-relaxed">
-                        {user.address}
-                      </p>
+                      <p className="text-2xs text-brand-on-surface-variant leading-relaxed">{user.address}</p>
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3 animate-fade-in">
                   <label className="text-xs font-bold text-brand-on-surface-variant block ml-1">Pilih Drop Point Terdekat</label>
-                  
-                  {/* Drop points options lists */}
                   <div className="bg-white rounded-2xl p-4 border border-brand-outline-variant/30 shadow-sm flex gap-3 items-center hover:bg-brand-primary-container/[0.02] cursor-pointer">
                     <div className="w-12 h-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
                       <Recycle className="w-6 h-6" />
@@ -355,7 +313,6 @@ export default function SetorSampah() {
                       <p className="text-[10px] text-brand-on-surface-variant mt-0.5 font-semibold">250 meter dari koordinat penjemputan</p>
                     </div>
                   </div>
-
                   <div className="bg-white rounded-2xl p-4 border border-brand-outline-variant/30 shadow-sm flex gap-3 items-center hover:bg-brand-primary-container/[0.02] cursor-pointer">
                     <div className="w-12 h-12 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
                       <Recycle className="w-6 h-6" />
@@ -376,8 +333,6 @@ export default function SetorSampah() {
                 <h2 className="text-xl font-bold mb-1">Ringkasan Setoran</h2>
                 <p className="text-xs text-brand-on-surface-variant">Review data estimasi sebelum didata oleh penanggung jawab.</p>
               </div>
-
-              {/* Big summaries cards */}
               <div className="bg-white rounded-2xl shadow-[0_4px_15px_rgba(46,125,50,0.06)] overflow-hidden border border-brand-surface-container">
                 <div className="aspect-video relative bg-brand-surface-container-low">
                   <img
@@ -390,37 +345,29 @@ export default function SetorSampah() {
                     +{calculatePoints()} Pts
                   </div>
                 </div>
-
                 <div className="p-4 space-y-3.5">
                   <div className="flex justify-between items-center pb-2 border-b border-brand-surface-container">
-                    <span className="text-brand-on-surface-variant text-xs font-bold block">Jenis Sampah</span>
-                    <span className="font-extrabold text-brand-on-surface text-xs block">{selectedType.name}</span>
+                    <span className="text-brand-on-surface-variant text-xs font-bold">Jenis Sampah</span>
+                    <span className="font-extrabold text-brand-on-surface text-xs">{selectedType.name}</span>
                   </div>
-
                   <div className="flex justify-between items-center pb-2 border-b border-brand-surface-container">
-                    <span className="text-brand-on-surface-variant text-xs font-bold block">Estimasi Berat</span>
-                    <span className="font-extrabold text-brand-on-surface text-xs block">{weight} kg</span>
+                    <span className="text-brand-on-surface-variant text-xs font-bold">Estimasi Berat</span>
+                    <span className="font-extrabold text-brand-on-surface text-xs">{weight} kg</span>
                   </div>
-
                   <div className="flex justify-between items-center pb-2 border-b border-brand-surface-container">
-                    <span className="text-brand-on-surface-variant text-xs font-bold block">Metode</span>
-                    <span className="font-extrabold text-brand-on-surface text-xs block uppercase">
+                    <span className="text-brand-on-surface-variant text-xs font-bold">Metode</span>
+                    <span className="font-extrabold text-brand-on-surface text-xs uppercase">
                       {method === 'pickup' ? 'Kurir Pickup' : 'Drop-off Mandiri'}
                     </span>
                   </div>
-
                   {method === 'pickup' && (
                     <div className="flex justify-between items-center">
-                      <span className="text-brand-on-surface-variant text-xs font-bold block">Waktu Penjemputan</span>
-                      <span className="font-extrabold text-brand-on-surface text-xs block text-right">
-                        {selectedDay}, {selectedTime}
-                      </span>
+                      <span className="text-brand-on-surface-variant text-xs font-bold">Waktu Penjemputan</span>
+                      <span className="font-extrabold text-brand-on-surface text-xs text-right">{selectedDay}, {selectedTime}</span>
                     </div>
                   )}
                 </div>
               </div>
-
-              {/* Informative legal advisory message panel */}
               <div className="bg-brand-secondary-container/20 border border-brand-secondary-container/30 rounded-2xl p-4 flex gap-3">
                 <Info className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
                 <p className="text-[11px] font-medium text-brand-on-secondary-container leading-relaxed">
@@ -431,8 +378,8 @@ export default function SetorSampah() {
           )}
         </section>
 
-        {/* Wizard Bottom navigation controls */}
-        <div className="fixed bottom-24 left-0 w-full px-5 flex gap-4 bg-brand-surface/80 backdrop-blur-md py-4 z-40 max-w-md mx-auto">
+        {/* Wizard Bottom Controls - absolute agar ikut frame mobile */}
+        <div className="absolute bottom-0 left-0 right-0 px-5 flex gap-4 bg-brand-surface/80 backdrop-blur-md py-4 z-40">
           {step > 1 && (
             <button
               type="button"
@@ -442,7 +389,6 @@ export default function SetorSampah() {
               Kembali
             </button>
           )}
-
           {step < 4 ? (
             <button
               type="button"
