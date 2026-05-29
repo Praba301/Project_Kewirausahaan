@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0d631b;
+  --color-brand-primary-container: #2e7d32;
+  --color-brand-on-primary-container: #cbffc2;
+  --color-brand-secondary: #3c6842;
+  --color-brand-secondary-container: #bdefbe;
+  --color-brand-on-secondary-container: #426e47;
+  --color-brand-tertiary: #51584c;
+  --color-brand-tertiary-container: #697064;
+  --color-brand-on-tertiary-container: #edf4e5;
+  --color-brand-surface: #fbf9f8;
+  --color-brand-on-surface: #1b1c1c;
+  --color-brand-surface-container: #f0eded;
+  --color-brand-surface-container-low: #f5f3f3;
+  --color-brand-surface-container-lowest: #ffffff;
+  --color-brand-on-surface-variant: #40493d;
+  --color-brand-outline-variant: #bfcaba;
+  
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --animate-success-pop: success-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes success-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Custom styles for our mock applet preview window styling */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-surface);
+  color: var(--color-brand-on-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+

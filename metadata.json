@@ -1,0 +1,6 @@
+{
+  "name": "EcoWaste Yogyakarta",
+  "description": "Aplikasi manajemen sampah ramah lingkungan untuk menyetor sampah, menukar poin, dan berbelanja produk ramah lingkungan di Yogyakarta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
