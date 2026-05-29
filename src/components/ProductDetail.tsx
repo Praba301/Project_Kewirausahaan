@@ -12,20 +12,14 @@ export default function ProductDetail() {
   const { navigate, selectedProduct, purchaseProduct } = useApp();
   const [quantity, setQuantity] = useState(1);
 
-  // Fallback to Upcycled Canvas Tote if nothing is selected
   const product = selectedProduct || PRODUCTS.find(p => p.id === 'upcycled-canvas-tote') || PRODUCTS[4];
 
   const handleDecrease = () => {
-    if (quantity > 1) {
-      setQuantity(prev => prev - 1);
-    }
+    if (quantity > 1) setQuantity(prev => prev - 1);
   };
 
   const handleIncrease = () => {
-    setQuantity(prev => {
-      if (prev < 99) return prev + 1;
-      return prev;
-    });
+    setQuantity(prev => prev < 99 ? prev + 1 : prev);
   };
 
   const handleBuy = (paymentType: 'cash' | 'points') => {
@@ -36,9 +30,9 @@ export default function ProductDetail() {
   const totalPoints = product.pointsPrice * quantity;
 
   return (
-    <div className="min-h-screen bg-brand-surface text-brand-on-surface max-w-md mx-auto w-full pb-32">
-      {/* Top Header App bar */}
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md px-5 h-16 flex justify-between items-center border-b border-brand-outline-variant/20 shadow-sm">
+    <div className="min-h-screen bg-brand-surface text-brand-on-surface max-w-md mx-auto w-full flex flex-col">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md px-5 h-16 flex justify-between items-center border-b border-brand-outline-variant/20 shadow-sm shrink-0">
         <button
           onClick={() => navigate('shop')}
           className="w-10 h-10 -ml-2 flex items-center justify-center hover:bg-brand-surface-container rounded-full active:scale-95 transition-all text-brand-primary"
@@ -54,9 +48,10 @@ export default function ProductDetail() {
         </button>
       </header>
 
-      <main className="px-5 pt-4 space-y-6">
-        
-        {/* Product Image Hero Container */}
+      {/* Main Content */}
+      <main className="flex-1 px-5 pt-4 pb-6 space-y-6">
+
+        {/* Product Image Hero */}
         <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-white shadow-[0_4px_15px_rgba(46,125,50,0.06)] border border-brand-surface-container">
           <img
             alt={product.name}
@@ -72,7 +67,7 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* Product descriptive text metadata */}
+        {/* Product Info */}
         <div className="space-y-2">
           <h2 className="text-xl font-bold tracking-tight text-brand-on-surface leading-snug">
             {product.name}
@@ -84,14 +79,13 @@ export default function ProductDetail() {
               </span>
             ))}
           </div>
-          
           <p className="text-xs text-brand-on-surface-variant leading-relaxed pt-2">
             {product.description}
           </p>
         </div>
 
-        {/* Pricing options with incremental counter */}
-        <div className="bg-brand-surface-container-low p-4.5 rounded-2xl flex items-center justify-between shadow-sm border border-brand-outline-variant/10">
+        {/* Pricing + Quantity */}
+        <div className="bg-brand-surface-container-low p-4 rounded-2xl flex items-center justify-between shadow-sm border border-brand-outline-variant/10">
           <div>
             <div className="text-brand-primary font-bold text-lg leading-tight">
               Rp {product.price.toLocaleString('id-ID')}
@@ -102,7 +96,6 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          {/* +/- incremental selection controls */}
           <div className="flex items-center gap-3 bg-white px-2 py-1 border border-brand-outline-variant/40 rounded-full shadow-inner select-none">
             <button
               onClick={handleDecrease}
@@ -122,9 +115,9 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* Local delivery info */}
-        <div className="p-4 bg-white border border-brand-outline-variant/20 rounded-xl flex items-start gap-3 shadow-2xs">
-          <Truck className="w-5 h-5 text-brand-secondary mt-0.5" />
+        {/* Delivery Info */}
+        <div className="p-4 bg-white border border-brand-outline-variant/20 rounded-xl flex items-start gap-3 shadow-sm">
+          <Truck className="w-5 h-5 text-brand-secondary mt-0.5 shrink-0" />
           <div>
             <h4 className="text-xs font-bold leading-tight">Informasi Pengiriman</h4>
             <p className="text-[10px] text-brand-on-surface-variant leading-relaxed mt-1 font-medium">
@@ -133,7 +126,7 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* CTA Buy triggers */}
+        {/* CTA Buttons */}
         <div className="grid grid-cols-1 gap-3 pt-2">
           <button
             onClick={() => handleBuy('cash')}
@@ -150,36 +143,33 @@ export default function ProductDetail() {
         </div>
       </main>
 
-      {/* Sticky Bottom Navigation Bar overlay */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-3 bg-white/95 backdrop-blur-md shadow-[0_-4px_15px_rgba(46,125,50,0.06)] border-t border-brand-outline-variant/10">
+      {/* Navbar STICKY */}
+      <nav className="sticky bottom-0 z-50 w-full flex justify-around items-center px-4 pb-8 pt-3 bg-white/95 backdrop-blur-md shadow-[0_-4px_15px_rgba(46,125,50,0.06)] border-t border-brand-outline-variant/10 shrink-0">
         <button
           onClick={() => navigate('home')}
-          className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all duration-300 text-xs"
+          className="flex flex-col items-center justify-center text-brand-on-surface-variant hover:text-brand-primary active:scale-95 transition-all text-xs"
         >
           <Recycle className="w-5 h-5 text-brand-outline" />
           <span className="mt-1 font-medium text-[10px] text-brand-outline">Home</span>
         </button>
-
         <button
           onClick={() => navigate('setor')}
-          className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all duration-300 text-xs"
+          className="flex flex-col items-center justify-center text-brand-on-surface-variant hover:text-brand-primary active:scale-95 transition-all text-xs"
         >
           <Recycle className="w-5 h-5 text-brand-outline" />
           <span className="mt-1 font-medium text-[10px]">Setor</span>
         </button>
-
         <button
           onClick={() => navigate('shop')}
-          className="flex flex-col items-center justify-center text-brand-primary font-bold active:scale-95 transition-all text-xs animate-none"
+          className="flex flex-col items-center justify-center text-brand-primary font-bold active:scale-95 transition-all text-xs"
         >
           <ShoppingBag className="w-5 h-5 text-brand-primary" />
           <span className="mt-1 font-bold text-[10px] text-brand-primary">Shop</span>
           <span className="w-1.5 h-1.5 bg-brand-primary rounded-full mt-0.5"></span>
         </button>
-
         <button
           onClick={() => navigate('profile')}
-          className="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-all duration-300 text-xs"
+          className="flex flex-col items-center justify-center text-brand-on-surface-variant hover:text-brand-primary active:scale-95 transition-all text-xs"
         >
           <img
             alt="User portrait thumbnail icon"
